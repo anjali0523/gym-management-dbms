@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm mt-4">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-arrow-repeat"></i> Package Renewal & Assignment</h4>
+            </div>
+            <div class="card-body">
+                <form action="{{ url_for('renewal') }}" method="POST">
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Select Member</label>
+                        <select name="member_id" class="form-select" required>
+                            <option value="">-- Choose Member --</option>
+                            {% for member in members %}
+                                <option value="{{ member.id }}" {% if selected_member_id == member.id %}selected{% endif %}>
+                                    #{{ member.id }} - {{ member.name }} ({{ member.phone }})
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Select Package</label>
+                        <select name="package_id" class="form-select" required>
+                            <option value="">-- Choose Package --</option>
+                            {% for package in packages %}
+                                <option value="{{ package.id }}">
+                                    {{ package.package_name }} - {{ package.duration_days }} days (₹{{ package.price }})
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Payment Mode</label>
+                        <select name="payment_mode" class="form-select" required>
+                            <option value="cash">Cash</option>
+                            <option value="upi">UPI</option>
+                            <option value="card">Card</option>
+                        </select>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success btn-lg">Submit Payment & Renew</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

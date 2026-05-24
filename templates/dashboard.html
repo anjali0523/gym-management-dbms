@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4">Dashboard</h2>
+
+<!-- Metrics Cards -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-primary h-100">
+            <div class="card-body">
+                <h6 class="card-title"><i class="bi bi-people-fill"></i> Total Members</h6>
+                <h2 class="mb-0">{{ total_members }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-success h-100">
+            <div class="card-body">
+                <h6 class="card-title"><i class="bi bi-check-circle-fill"></i> Active Memberships</h6>
+                <h2 class="mb-0">{{ active_memberships }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-danger h-100">
+            <div class="card-body">
+                <h6 class="card-title"><i class="bi bi-x-circle-fill"></i> Expired Memberships</h6>
+                <h2 class="mb-0">{{ expired_memberships }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-info h-100">
+            <div class="card-body">
+                <h6 class="card-title"><i class="bi bi-currency-dollar"></i> Revenue Collected</h6>
+                <h2 class="mb-0">₹ {{ total_revenue }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-secondary h-100">
+            <div class="card-body">
+                <h6 class="card-title"><i class="bi bi-person-badge-fill"></i> Total Trainers</h6>
+                <h2 class="mb-0">{{ total_trainers }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Alerts / Notifications Section -->
+<h4 class="mb-3">Notifications (Expiring / Expired within 7 days)</h4>
+{% if alerts %}
+    <div class="table-responsive">
+        <table class="table table-hover table-striped bg-white shadow-sm rounded">
+            <thead class="table-dark">
+                <tr>
+                    <th>Member ID</th>
+                    <th>Name</th>
+                    <th>Package</th>
+                    <th>End Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for alert in alerts %}
+                    {% if alert.alert_type == 'Expired' %}
+                        <tr class="table-danger">
+                    {% else %}
+                        <tr class="table-warning">
+                    {% endif %}
+                        <td>{{ alert.member_id }}</td>
+                        <td>{{ alert.name }}</td>
+                        <td>{{ alert.package_name }}</td>
+                        <td>{{ alert.end_date }}</td>
+                        <td>
+                            {% if alert.alert_type == 'Expired' %}
+                                <span class="badge bg-danger">Expired</span>
+                            {% else %}
+                                <span class="badge text-dark bg-warning">Expiring Soon</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('renewal', member_id=alert.member_id) }}" class="btn btn-sm btn-primary">Renew</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="alert alert-success">
+        No packages are expiring soon or recently expired! All good.
+    </div>
+{% endif %}
+
+{% endblock %}
